@@ -1,0 +1,15 @@
+{
+  "name": "pounds-backend",
+  "description": "Pounds Logistics backend — Vercel serverless functions over Firebase",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "node test/pricing.test.js",
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}

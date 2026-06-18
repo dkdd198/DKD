@@ -1,0 +1,93 @@
+name: delivery_app
+description: A delivery ride app with real-time tracking and multi-platform integration.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Firebase
+  firebase_core: ^3.1.0
+  firebase_auth: ^5.1.0
+  cloud_firestore: ^5.1.0
+  firebase_database: ^11.0.0
+
+  # Auth providers
+  google_sign_in: ^6.2.1
+  sign_in_with_apple: ^6.1.0
+
+  # State management
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+
+  # Navigation
+  go_router: ^14.1.4
+
+  # Maps & Location
+  google_maps_flutter: ^2.7.0
+  geolocator: ^12.0.0
+
+  # UI
+  cached_network_image: ^3.3.1
+  shimmer: ^3.0.0
+  flutter_svg: ^2.0.10+1
+  intl: ^0.19.0
+  timeago: ^3.6.1
+  gap: ^3.0.1
+  google_fonts: ^6.2.1
+
+  # HTTP & API (integration layer)
+  dio: ^5.4.3+1
+
+  # Utilities
+  uuid: ^4.4.0
+  equatable: ^2.0.5
+  json_annotation: ^4.9.0
+  shared_preferences: ^2.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  build_runner: ^2.4.11
+  riverpod_generator: ^2.4.0
+  json_serializable: ^6.8.0
+  flutter_launcher_icons: ^0.14.1
+  flutter_native_splash: ^2.4.1
+  image: ^4.9.1
+
+# ── App icon ────────────────────────────────────────────────────────────────
+# Image already contains white background + padding — use as-is.
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/pounds_logo_icon.png"
+  min_sdk_android: 21
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/pounds_logo_icon.png"
+  web:
+    generate: false
+  windows:
+    generate: false
+
+# ── Native splash — plain white so it blends into the Flutter splash ─────────
+flutter_native_splash:
+  color: "#FFFFFF"
+  color_dark: "#FFFFFF"
+  android_12:
+    color: "#FFFFFF"
+    image: assets/images/pounds_logo_icon.png
+    icon_background_color: "#FFFFFF"
+  fullscreen: false
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/animations/
+    - assets/icons/

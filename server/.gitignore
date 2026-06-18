@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env
+.env.local
+# Never commit a service-account key — it goes in Vercel env vars only.
+*serviceAccount*.json
+*service-account*.json
+firebase-adminsdk*.json

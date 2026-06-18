@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Each user owns exactly their own profile document.
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /orders/{orderId} {
+      // Customers see only their own orders. (When the rider app exists,
+      // extend this with: || resource.data.driverId == request.auth.uid)
+      allow read: if signedIn() && resource.data.customerId == request.auth.uid;
+
+      // Orders are created exclusively by the createOrder Cloud Function via
+      // the Admin SDK, which bypasses these rules — so clients can never set
+      // their own fare.
+      allow create, delete: if false;
+
+      // The only client-side write: cancelling your own order before pickup.
+      allow update: if signedIn()
+        && resource.data.customerId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'cancelled'
+        && resource.data.status in ['pending', 'accepted'];
+    }
+
+    // Driver profiles are server-managed; customers may read (name/vehicle
+    // shown on order cards once assignment exists).
+    match /drivers/{driverId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

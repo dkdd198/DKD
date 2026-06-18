@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "667556857042",
+    "project_id": "delivery-app-d5862",
+    "storage_bucket": "delivery-app-d5862.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:667556857042:android:86d70620e3f1a52e36990b",
+        "android_client_info": {
+          "package_name": "com.whitewolf.delivery_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDLV73GaYSig0oHvzv6Ukz0iFGQhDyWZK4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
