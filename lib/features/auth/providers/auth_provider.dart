@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../../services/auth_service.dart';
+import '../../../services/messaging_service.dart';
 import '../../order/models/user_model.dart';
 
 final authServiceProvider = Provider<AuthService>((ref) => AuthService());
@@ -44,6 +45,8 @@ class AuthNotifier extends StateNotifier<AsyncValue<UserModel?>> {
   }
 
   Future<void> signOut() async {
+    // Drop this device's push token while we still have write permission.
+    await MessagingService.instance.unregister();
     await _authService.signOut();
     state = const AsyncValue.data(null);
   }

@@ -16,6 +16,7 @@ dependencies:
   firebase_auth: ^5.1.0
   cloud_firestore: ^5.1.0
   firebase_database: ^11.0.0
+  firebase_messaging: ^15.1.0
 
   # Auth providers
   google_sign_in: ^6.2.1

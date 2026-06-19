@@ -11,7 +11,8 @@ const {admin, requireUid} = require("../lib/firebase");
 const {computeQuote} = require("../lib/pricing");
 const {cleanText, cleanLocation} = require("../lib/validate");
 const {sendError, rejectNonPost} = require("../lib/respond");
-const {getFirestore, FieldValue} = require("firebase-admin/firestore");
+const {getFirestore, FieldValue, Timestamp} =
+  require("firebase-admin/firestore");
 
 module.exports = async (req, res) => {
   if (rejectNonPost(req, res)) return;
@@ -41,6 +42,8 @@ module.exports = async (req, res) => {
       packageSize,
       deliveryType,
       createdAt: FieldValue.serverTimestamp(),
+      // Seed the lifecycle timeline (serverTimestamp can't go inside an array).
+      timeline: [{status: "pending", at: Timestamp.now()}],
     };
     const packageDescription =
       cleanText(data.packageDescription, "Package description", 200);

@@ -46,4 +46,21 @@ async function requireUid(req) {
   }
 }
 
-module.exports = {admin, initAdmin, requireUid};
+// Guards admin-only endpoints (status transitions). Checks the x-admin-key
+// header against the ADMIN_API_KEY env var. This is what the swoove360 API (or
+// a manual trigger) presents — distinct from a customer's Firebase ID token.
+function requireAdminKey(req) {
+  const expected = process.env.ADMIN_API_KEY;
+  if (!expected) {
+    throw Object.assign(
+      new Error("ADMIN_API_KEY is not set on the server."),
+      {status: 500},
+    );
+  }
+  const provided = req.headers["x-admin-key"];
+  if (!provided || provided !== expected) {
+    throw Object.assign(new Error("Admin key required."), {status: 401});
+  }
+}
+
+module.exports = {admin, initAdmin, requireUid, requireAdminKey};
