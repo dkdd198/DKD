@@ -1,10 +1,9 @@
 class AppConstants {
   static const appName = 'Pounds Logistics';
 
-  // Vercel backend base URL — set after the first deploy, e.g.
-  // 'https://pounds-backend.vercel.app'. Used by OrderService for the
+  // Vercel backend base URL (no trailing slash). Used by OrderService for the
   // /api/quote and /api/orders endpoints.
-  static const backendBaseUrl = 'https://REPLACE-WITH-YOUR-PROJECT.vercel.app';
+  static const backendBaseUrl = 'https://dkd-bice.vercel.app';
 
   // Firestore collections
   static const usersCollection = 'users';
