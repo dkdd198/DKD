@@ -9,7 +9,7 @@
 // notification to the customer. This is the endpoint the swoove360 API will
 // call to drive real-world status updates.
 
-const {admin, requireAdminKey} = require("../../lib/firebase");
+const {admin, requireAdminKey, initAdmin} = require("../../lib/firebase");
 const {getFirestore, FieldValue, Timestamp} =
   require("firebase-admin/firestore");
 const {sendError, rejectNonPost} = require("../../lib/respond");
@@ -22,6 +22,7 @@ module.exports = async (req, res) => {
   if (rejectNonPost(req, res)) return;
   try {
     requireAdminKey(req);
+    initAdmin(); // admin path has no requireUid to bootstrap the SDK
     const {orderId, status} = req.body || {};
     if (!orderId) throw badRequest("orderId is required.");
 
